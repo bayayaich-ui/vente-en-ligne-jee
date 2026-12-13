@@ -1,0 +1,26 @@
+<%@ page import="java.util.*,beans.*,utils.Html" %>
+<form action="catalogue1.jsp" method="get" class="row g-2 align-items-center mb-3">
+  <input type="hidden" name="cat" value="<%= Html.esc(cat) %>">
+
+  <div class="col-md-7">
+    <div class="input-group search-box">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+      <input type="search" class="form-control" name="q" value="<%= Html.esc(q) %>"
+             maxlength="50" placeholder="Rechercher un produit (assiette, mug, carafe...)">
+      <button class="btn btn-primary" type="submit">Chercher</button>
+    </div>
+  </div>
+
+  <div class="col-md-5 d-flex gap-2 align-items-center">
+    <label class="text-muted small text-nowrap mb-0" for="tri">Trier par</label>
+    <select class="form-select" id="tri" name="tri" onchange="this.form.submit()">
+      <option value=""          <%= tri.isEmpty() ? "selected" : "" %>>Par défaut</option>
+      <option value="prix_asc"  <%= "prix_asc".equals(tri) ? "selected" : "" %>>Prix croissant</option>
+      <option value="prix_desc" <%= "prix_desc".equals(tri) ? "selected" : "" %>>Prix décroissant</option>
+    </select>
+    <% if (!q.isEmpty() || !tri.isEmpty()) { %>
+      <a class="btn btn-outline-dark text-nowrap" href="catalogue1.jsp<%= Html.qs(cat, "", "") %>"
+         title="Réinitialiser"><i class="bi bi-x-lg"></i></a>
+    <% } %>
+  </div>
+</form>

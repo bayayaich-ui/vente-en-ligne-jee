@@ -1,0 +1,182 @@
+:root {
+    --bs-body-bg: #fbf5ee;
+    --bs-body-color: #5b4a44;
+    --bs-body-font-family: 'Jost', sans-serif;
+    --bs-secondary-rgb: 176, 152, 143;
+    --bs-link-color: #b9786f;
+    --cz-rose: #efc3bb;
+    --cz-rose-dark: #e5ada3;
+    --cz-sage: #cfe3cc;
+    --cz-lav: #dfd3ec;
+    --cz-peach: #f8dcc8;
+    --cz-line: #eadfd3;
+}
+body { background: var(--bs-body-bg); }
+h1, h2, h3, h4, h5, .navbar-brand, .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+}
+
+/* Barre de navigation */
+.navbar-cozy {
+    background: rgba(255, 250, 245, .92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--cz-line);
+}
+.navbar-cozy .navbar-brand { color: #5b4a44; font-size: 1.7rem; }
+.navbar-cozy .nav-link { color: #5b4a44; }
+
+/* Cartes, boutons, tableaux */
+.card { border: 0; border-radius: 1.2rem; background: #fff; }
+.card.shadow-sm { box-shadow: 0 6px 20px rgba(120, 90, 70, .08) !important; }
+.btn { border-radius: 2rem; font-weight: 500; }
+
+.btn-primary {
+    --bs-btn-color: #4a3631; --bs-btn-bg: var(--cz-rose); --bs-btn-border-color: var(--cz-rose);
+    --bs-btn-hover-color: #4a3631; --bs-btn-hover-bg: var(--cz-rose-dark); --bs-btn-hover-border-color: var(--cz-rose-dark);
+    --bs-btn-active-color: #4a3631; --bs-btn-active-bg: var(--cz-rose-dark); --bs-btn-active-border-color: var(--cz-rose-dark);
+}
+.btn-dark {
+    --bs-btn-color: #4a3631; --bs-btn-bg: var(--cz-lav); --bs-btn-border-color: var(--cz-lav);
+    --bs-btn-hover-color: #4a3631; --bs-btn-hover-bg: #cdbde0; --bs-btn-hover-border-color: #cdbde0;
+    --bs-btn-active-color: #4a3631; --bs-btn-active-bg: #cdbde0; --bs-btn-active-border-color: #cdbde0;
+}
+.btn-success {
+    --bs-btn-color: #2f4a33; --bs-btn-bg: var(--cz-sage); --bs-btn-border-color: var(--cz-sage);
+    --bs-btn-hover-color: #2f4a33; --bs-btn-hover-bg: #b9d5b5; --bs-btn-hover-border-color: #b9d5b5;
+    --bs-btn-active-color: #2f4a33; --bs-btn-active-bg: #b9d5b5; --bs-btn-active-border-color: #b9d5b5;
+}
+.btn-outline-dark, .btn-outline-primary {
+    --bs-btn-color: #7a5f57; --bs-btn-border-color: #d8c6bb;
+    --bs-btn-hover-color: #4a3631; --bs-btn-hover-bg: var(--cz-peach); --bs-btn-hover-border-color: var(--cz-peach);
+    --bs-btn-active-color: #4a3631; --bs-btn-active-bg: var(--cz-peach); --bs-btn-active-border-color: var(--cz-peach);
+}
+.table-light { --bs-table-bg: #faf1e8; --bs-table-color: #5b4a44; }
+.table thead th { text-transform: uppercase; font-size: .75rem; letter-spacing: .06em; }
+.nav-pills .nav-link { color: #7a5f57; border-radius: 2rem; }
+.nav-pills .nav-link.active { background: var(--cz-rose); color: #4a3631; }
+
+/* Bandeau d'accueil */
+.hero {
+    background: linear-gradient(135deg, var(--cz-peach), var(--cz-lav));
+    color: #5b4a44;
+    border-radius: 1.5rem;
+}
+
+/* Grille de produits */
+.product-card { overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(120, 90, 70, .15) !important; }
+.product-img-wrap { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; background: #f3ebe2; }
+.product-img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.product-card:hover .product-img { transform: scale(1.05); }
+.product-img.is-soldout { filter: grayscale(.8) opacity(.65); }
+.product-badges { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.product-name { font-size: 1.5rem; margin: .1rem 0 .2rem; }
+.product-price { font-weight: 600; font-size: 1.1rem; }
+
+/* Badges de stock */
+.badge-soldout { background: #e0463d; color: #fff; }        /* rupture : rouge */
+.badge-back    { background: var(--cz-sage); color: #2f6b3b; } /* retour en stock */
+.badge-ok      { background: var(--cz-sage); color: #2f6b3b; }
+.badge-low     { background: var(--cz-peach); color: #8a4b1f; }
+.badge-photos  { background: rgba(255, 255, 255, .85); color: #5b4a44; }
+
+/* Miniatures et carrousel */
+.thumb {
+    width: 64px; height: 64px; object-fit: cover;
+    border-radius: .8rem; border: 1px solid var(--cz-line);
+}
+.img-modal { height: 420px; object-fit: contain; background: #fff; }
+/* Barre de catégories */
+.cat-pill {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .55rem 1.2rem; border-radius: 2rem;
+    background: #fff; color: #7a5f57; text-decoration: none;
+    border: 1px solid var(--cz-line); font-weight: 500;
+    transition: all .2s;
+}
+.cat-pill:hover { background: var(--cz-peach); color: #4a3631; }
+.cat-pill.active { background: var(--cz-rose); border-color: var(--cz-rose); color: #4a3631; }
+.cat-pill .count {
+    font-size: .72rem; background: rgba(255, 255, 255, .7);
+    border-radius: 1rem; padding: .05rem .5rem;
+}
+
+/* Catégorie sur la carte produit */
+.product-cat { font-size: .85rem; color: #a8928a; letter-spacing: .04em; }
+
+/* Sélecteur de quantité */
+.qty-box {
+    display: inline-flex; align-items: center;
+    border: 1px solid #d8c6bb; border-radius: 2rem; background: #fff; overflow: hidden;
+}
+.qty-btn {
+    border: 0; background: transparent; width: 34px; height: 38px;
+    font-size: 1.2rem; color: #7a5f57; line-height: 1;
+}
+.qty-btn:hover { background: var(--cz-peach); }
+.qty-input {
+    width: 44px; border: 0; text-align: center; font-weight: 600;
+    background: transparent; color: #5b4a44; -moz-appearance: textfield;
+}
+.qty-input::-webkit-outer-spin-button, .qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.qty-input:focus { outline: none; }
+
+/* Panier */
+.summary-card { position: sticky; top: 90px; }
+.cart-item-name { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; }
+
+/* Bandeau d'accueil plus doux */
+.hero h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; }
+
+
+
+/* Barre de catégories */
+.cat-pill {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .55rem 1.2rem; border-radius: 2rem;
+    background: #fff; color: #7a5f57; text-decoration: none;
+    border: 1px solid var(--cz-line); font-weight: 500;
+    transition: all .2s;
+}
+.cat-pill:hover { background: var(--cz-peach); color: #4a3631; }
+.cat-pill.active { background: var(--cz-rose); border-color: var(--cz-rose); color: #4a3631; }
+.cat-pill .count {
+    font-size: .72rem; background: rgba(255, 255, 255, .7);
+    border-radius: 1rem; padding: .05rem .5rem;
+}
+
+/* Catégorie sur la carte produit */
+.product-cat { font-size: .85rem; color: #a8928a; letter-spacing: .04em; }
+
+/* Sélecteur de quantité */
+.qty-box {
+    display: inline-flex; align-items: center;
+    border: 1px solid #d8c6bb; border-radius: 2rem; background: #fff; overflow: hidden;
+}
+.qty-btn {
+    border: 0; background: transparent; width: 34px; height: 38px;
+    font-size: 1.2rem; color: #7a5f57; line-height: 1;
+}
+.qty-btn:hover { background: var(--cz-peach); }
+.qty-input {
+    width: 44px; border: 0; text-align: center; font-weight: 600;
+    background: transparent; color: #5b4a44; -moz-appearance: textfield;
+}
+.qty-input::-webkit-outer-spin-button, .qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.qty-input:focus { outline: none; }
+
+/* Panier */
+.summary-card { position: sticky; top: 90px; }
+.cart-item-name { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; }
+
+/* Bandeau d'accueil plus doux */
+.hero h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; }
+
+
+/* Barre de recherche */
+.search-box .input-group-text { background: #fff; border-color: #d8c6bb; color: #b0988f; border-radius: 2rem 0 0 2rem; }
+.search-box .form-control { border-color: #d8c6bb; }
+.search-box .btn { border-radius: 0 2rem 2rem 0; }
+.form-control:focus, .form-select:focus { border-color: var(--cz-rose-dark); box-shadow: 0 0 0 .2rem rgba(229, 173, 163, .25); }
+.form-select { border-radius: 2rem; border-color: #d8c6bb; }

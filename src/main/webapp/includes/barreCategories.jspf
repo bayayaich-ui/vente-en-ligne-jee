@@ -1,0 +1,12 @@
+<%@ page import="java.util.*,beans.*,utils.Html" %>
+<div class="d-flex flex-wrap gap-2 mb-4">
+  <a class="cat-pill <%= cat.isEmpty() ? "active" : "" %>" href="catalogue1.jsp<%= Html.qs("", q, tri) %>">
+    <i class="bi bi-grid"></i> Tous
+    <span class="count"><%= Catalogue.rechercher("", q, "").size() %></span>
+  </a>
+  <% for (String c : Catalogue.CATEGORIES) { %>
+    <a class="cat-pill <%= c.equals(cat) ? "active" : "" %>" href="catalogue1.jsp<%= Html.qs(c, q, tri) %>">
+      <%= c %> <span class="count"><%= Catalogue.rechercher(c, q, "").size() %></span>
+    </a>
+  <% } %>
+</div>

@@ -1,0 +1,152 @@
+<%@ page import="java.util.*,beans.*,utils.Html" %>
+<%
+    String ajout = request.getParameter("ajout");
+    String epuise = request.getParameter("epuise");
+%>
+<% if (ajout != null) { %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill"></i> <%= Html.esc(ajout) %> article(s) ajouté(s) au panier.
+        <a href="afficherPanier.jsp" class="alert-link ms-2">Voir le panier</a>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<% } %>
+<% if (epuise != null) { %>
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <% if ("0".equals(epuise)) { %>
+            Vous avez déjà tous les exemplaires disponibles dans votre panier.
+        <% } else { %>
+            Quantité trop élevée : vous pouvez encore ajouter <strong><%= Html.esc(epuise) %></strong> exemplaire(s).
+        <% } %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<% } %>
+
+<% List<Article> liste = Catalogue.rechercher(cat, q, tri); %>
+<% if (debut >= liste.size()) { %>
+    <div class="text-center text-muted py-5">
+        <i class="bi bi-inbox fs-1"></i>
+        <p class="mt-2"><% if (debut >= liste.size()) { %>
+    <div class="text-center text-muted py-5">
+        <i class="bi bi-search fs-1"></i>
+        <p class="mt-2 mb-2">
+          <% if (!q.isEmpty()) { %>
+            Aucun produit ne correspond à « <strong><%= Html.esc(q) %></strong> ».
+          <% } else { %>
+            Aucun produit à afficher ici.
+          <% } %>
+        </p>
+        <a class="btn btn-outline-dark" href="catalogue1.jsp">Voir tous les produits</a>
+    </div>
+<% } %>.</p>
+    </div>
+<% } %>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+<%
+    for (int i = debut; i < fin && i < liste.size(); i++) {
+        Article a = liste.get(i);
+        boolean dispo = a.getQuantite() > 0;
+%>
+  <div class="col">
+    <div class="card product-card h-100 shadow-sm">
+
+      <a href="#" class="product-img-wrap" data-bs-toggle="modal" data-bs-target="#modal<%= a.getId() %>">
+        <img src="<%= Html.esc(a.getImage()) %>" alt="<%= Html.esc(a.getNom()) %>"
+             class="product-img <%= dispo ? "" : "is-soldout" %>"
+             onerror="this.onerror=null;this.src='images/placeholder.svg'">
+        <div class="product-badges">
+          <% if (!dispo) { %>
+            <span class="badge rounded-pill badge-soldout"><i class="bi bi-x-circle"></i> Rupture de stock</span>
+          <% } else if (a.isRetourEnStock()) { %>
+            <span class="badge rounded-pill badge-back"><i class="bi bi-arrow-repeat"></i> De retour en stock</span>
+          <% } %>
+          <% if (a.getImages().size() > 1) { %>
+            <span class="badge rounded-pill badge-photos"><i class="bi bi-images"></i> <%= a.getImages().size() %></span>
+          <% } %>
+        </div>
+      </a>
+
+      <div class="card-body d-flex flex-column p-4">
+        <div class="product-cat"><%= Html.esc(a.getCategorie()) %></div>
+        <h3 class="product-name"><%= Html.esc(a.getNom()) %></h3>
+        <div class="product-price"><%= String.format("%.3f DT", a.getPrix()) %></div>
+        <% if (dispo && a.getQuantite() <= 3) { %>
+          <div class="mt-1"><span class="badge rounded-pill badge-low">Plus que <%= a.getQuantite() %> en stock</span></div>
+        <% } %>
+
+        <div class="mt-auto pt-3">
+          <% if (dispo) { %>
+            <form action="Ajouter" method="get" class="d-flex gap-2 align-items-center">
+              <input type="hidden" name="id" value="<%= a.getId() %>">
+              <input type="hidden" name="retour" value="<%= pageCourante %>">
+              <input type="hidden" name="cat" value="<%= cat %>">
+              <input type="hidden" name="q" value="<%= Html.esc(q) %>">
+<input type="hidden" name="tri" value="<%= Html.esc(tri) %>">
+              <div class="qty-box">
+                <button type="button" class="qty-btn" data-dir="-1" aria-label="Moins">&minus;</button>
+                <input class="qty-input" type="number" name="qte" value="1"
+                       min="1" max="<%= a.getQuantite() %>" aria-label="Quantité">
+                <button type="button" class="qty-btn" data-dir="1" aria-label="Plus">+</button>
+              </div>
+              <button class="btn btn-primary flex-grow-1" type="submit">
+                <i class="bi bi-cart-plus"></i> Ajouter
+              </button>
+            </form>
+          <% } else { %>
+            <button class="btn btn-secondary w-100" type="button" disabled>
+              <i class="bi bi-slash-circle"></i> Indisponible</button>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% } %>
+</div>
+
+<%-- Modale : carrousel de photos --%>
+<%
+    for (int i = debut; i < fin && i < liste.size(); i++) {
+        Article a = liste.get(i);
+        List<String> imgs = a.getImages();
+%>
+<div class="modal fade" id="modal<%= a.getId() %>" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content" style="border-radius:1.2rem; overflow:hidden;">
+      <div class="modal-header">
+        <h5 class="modal-title"><%= Html.esc(a.getNom()) %></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-0">
+        <div id="carousel<%= a.getId() %>" class="carousel slide">
+          <div class="carousel-inner">
+            <% for (int j = 0; j < imgs.size(); j++) { %>
+              <div class="carousel-item <%= j == 0 ? "active" : "" %>">
+                <img src="<%= Html.esc(imgs.get(j)) %>" class="d-block w-100 img-modal"
+                     alt="<%= Html.esc(a.getNom()) %> - photo <%= j + 1 %>"
+                     onerror="this.onerror=null;this.src='images/placeholder.svg'">
+              </div>
+            <% } %>
+          </div>
+          <% if (imgs.size() > 1) { %>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carousel<%= a.getId() %>" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon bg-dark rounded-circle p-3"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carousel<%= a.getId() %>" data-bs-slide="next">
+              <span class="carousel-control-next-icon bg-dark rounded-circle p-3"></span>
+            </button>
+          <% } %>
+        </div>
+      </div>
+      <div class="modal-footer justify-content-between">
+        <span class="fw-bold fs-5"><%= String.format("%.3f DT", a.getPrix()) %></span>
+        <% if (a.getQuantite() > 0) { %>
+          <span class="badge rounded-pill badge-ok fs-6 py-2 px-3"><%= a.getQuantite() %> en stock</span>
+        <% } else { %>
+          <span class="badge rounded-pill badge-soldout fs-6 py-2 px-3">Rupture de stock</span>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+<% } %>

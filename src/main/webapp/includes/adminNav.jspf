@@ -1,0 +1,10 @@
+<ul class="nav nav-pills mb-4">
+    <li class="nav-item">
+        <a class="nav-link <%= "commandes".equals(ongletAdmin) ? "active" : "" %>" href="admin.jsp">
+            <i class="bi bi-clipboard-data"></i> Commandes</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link <%= "produits".equals(ongletAdmin) ? "active" : "" %>" href="adminProduits.jsp">
+            <i class="bi bi-box-seam"></i> Produits</a>
+    </li>
+</ul>
